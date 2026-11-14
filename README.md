@@ -9,3 +9,7 @@ Neovim 0.10 以上で起動します。
 ## 配色
 
 Catppuccin Mocha 風。
+
+## 親リポジトリ
+
+[dotfiles](https://github.com/piku-2/dotfiles)
