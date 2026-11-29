@@ -41,8 +41,6 @@ vim.opt.updatetime = 200
 vim.opt.showmode = false
 vim.opt.virtualedit = "block"
 
-vim.opt.incsearch = true
-vim.opt.hlsearch = true
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<cr>", { desc = "検索ハイライトを消す" })
 
 -- netrw
@@ -57,19 +55,20 @@ vim.api.nvim_create_autocmd("FileType", {
 	end,
 })
 
--- .editorconfig の indent_style があるバッファは、そちらのままにする。
+-- C のヘッダ (.h) を C++ ではなく C として扱う。
+vim.g.c_syntax_for_h = 1
+
+-- Python は同梱の ftplugin が PEP 8 の4スペースにする。
+-- JavaScript 系は Prettier などの標準に合わせて2スペース。
+-- .editorconfig はこの後に適用されるので、プロジェクトの指定が優先される。
 vim.api.nvim_create_autocmd("FileType", {
-	group = vim.api.nvim_create_augroup("python_indent", { clear = true }),
-	pattern = "python",
+	group = vim.api.nvim_create_augroup("two_space_indent", { clear = true }),
+	pattern = { "javascript", "javascriptreact", "typescript", "typescriptreact", "json", "jsonc" },
 	callback = function(ev)
-		local applied = vim.b[ev.buf].editorconfig
-		if type(applied) == "table" and applied.indent_style then
-			return
-		end
 		vim.bo[ev.buf].expandtab = true
-		vim.bo[ev.buf].tabstop = 4
-		vim.bo[ev.buf].shiftwidth = 4
-		vim.bo[ev.buf].softtabstop = 4
+		vim.bo[ev.buf].tabstop = 2
+		vim.bo[ev.buf].shiftwidth = 2
+		vim.bo[ev.buf].softtabstop = 2
 	end,
 })
 
