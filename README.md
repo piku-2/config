@@ -1,9 +1,9 @@
 # nvim
 
 ほぼ、カラーテーマだけ変えた Neovim です。
-Neovim 0.10 以上で起動します。
+Neovim 0.11 以上で起動します。
 
-- `smoothscroll` を直接設定しているため、これ以前のバージョンには対応していません。
+- `vim.hl`（0.11 で `vim.highlight` から改名）を使うため、これ以前のバージョンには対応していません。
 - 画面分割 (右：`splitright` 下：`splitbelow`）
 
 ## 配色
