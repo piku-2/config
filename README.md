@@ -9,9 +9,9 @@
 
 ```text
 .
-├── bash/      # ~/.bashrc, ~/.bash_profile (GNU Stow)
+├── bash/      # ~/.bashrc, ~/.bash_profile
 ├── nvim/      # ~/.config/nvim
-├── starship/  # ~/.config/starship.toml (GNU Stow)
+├── starship/  # ~/.config/starship.toml
 └── tmux/      # ~/.config/tmux
 ```
 
@@ -27,29 +27,18 @@ sudo pacman -S starship
 curl -sS https://starship.rs/install.sh | sh
 ```
 
-### GNU Stow（bash / starship のリンク管理用）
-
-```sh
-# Arch Linux / Omarchy
-sudo pacman -S stow
-
-# Debian / Ubuntu
-sudo apt install stow
-```
-
 ## Setup
 
 ```sh
 git clone https://github.com/piku-2/config.git ~/config
 cd ~/config
 
-# tmux / nvim
 mkdir -p ~/.config
 ln -sfn "$PWD/tmux" "$HOME/.config/tmux"
 ln -sfn "$PWD/nvim" "$HOME/.config/nvim"
-
-# bash / starship (GNU Stow)
-stow --no-folding -t ~ bash starship
+ln -sfn "$PWD/bash/.bashrc" "$HOME/.bashrc"
+ln -sfn "$PWD/bash/.bash_profile" "$HOME/.bash_profile"
+ln -sfn "$PWD/starship/.config/starship.toml" "$HOME/.config/starship.toml"
 ```
 
 > 既存の `~/.config/tmux` や `~/.config/nvim`、`~/.bashrc`、`~/.bash_profile`、`~/.config/starship.toml` がある場合は、事前に退避（`mv` 等）してから実行してください。
@@ -65,4 +54,3 @@ cd ~/config
 git pull
 
 ```
-
