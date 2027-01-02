@@ -34,11 +34,11 @@ git clone https://github.com/piku-2/config.git ~/config
 cd ~/config
 
 mkdir -p ~/.config
-ln -sfn "$PWD/tmux" "$HOME/.config/tmux"
-ln -sfn "$PWD/nvim" "$HOME/.config/nvim"
-ln -sfn "$PWD/bash/.bashrc" "$HOME/.bashrc"
-ln -sfn "$PWD/bash/.bash_profile" "$HOME/.bash_profile"
-ln -sfn "$PWD/starship/.config/starship.toml" "$HOME/.config/starship.toml"
+ln -sfn "$HOME/config/tmux" "$HOME/.config/tmux"
+ln -sfn "$HOME/config/nvim" "$HOME/.config/nvim"
+ln -sfn "$HOME/config/bash/.bashrc" "$HOME/.bashrc"
+ln -sfn "$HOME/config/bash/.bash_profile" "$HOME/.bash_profile"
+ln -sfn "$HOME/config/starship/.config/starship.toml" "$HOME/.config/starship.toml"
 ```
 
 > 既存の `~/.config/tmux` や `~/.config/nvim`、`~/.bashrc`、`~/.bash_profile`、`~/.config/starship.toml` がある場合は、事前に退避（`mv` 等）してから実行してください。
